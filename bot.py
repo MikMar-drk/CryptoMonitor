@@ -2,14 +2,19 @@ import time
 import requests
 import psycopg2
 import sys
+import os
+from dotenv import load_dotenv
 
-# Database connection configuration
+# Load environment variables from .env file
+load_dotenv()
+
+# Database connection configuration using environment variables
 DB_CONFIG = {
-    "dbname": "cryptomonitor",
-    "user": "postgres",
-    "password": "4845840",
-    "host": "localhost",
-    "port": "5432"
+    "dbname": os.getenv("DB_NAME"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "host": os.getenv("DB_HOST"),
+    "port": os.getenv("DB_PORT")
 }
 
 def get_crypto_mapping(cursor):
